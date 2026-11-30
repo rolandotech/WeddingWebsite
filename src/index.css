@@ -695,6 +695,7 @@ ol {
 .entourage-grid {
   display: grid;
   gap: 1.2rem;
+  min-width: 0;
 }
 
 @media (min-width: 760px) {
@@ -735,13 +736,17 @@ ol {
   border: 1px solid var(--gold);
   border-radius: 50% 50% 6px 6px / 7.5rem 7.5rem 6px 6px;
   background: #f8f3ea;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .arch-frame__inner {
   border: 1px solid rgba(196, 165, 116, 0.75);
   border-radius: 50% 50% 4px 4px / 7.1rem 7.1rem 4px 4px;
-  padding: 5.6rem 1.2rem 2.1rem;
+  padding: 5.6rem 0.85rem 2.1rem;
   background: linear-gradient(180deg, #fffdf9 0%, #f6f1e7 100%);
+  max-width: 100%;
+  min-width: 0;
 }
 
 .arch-frame__crest {
@@ -770,8 +775,10 @@ ol {
 
 .arch-frame .entourage-card {
   border: 1px solid rgba(196, 165, 116, 0.45);
-  padding: 1.15rem 0.9rem 1.25rem;
+  padding: 1.15rem 0.75rem 1.25rem;
   background: var(--white);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .arch-frame .entourage-card .kicker {
@@ -787,6 +794,8 @@ ol {
   font-style: italic;
   font-size: 1.22rem;
   line-height: 1.45;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .entourage-card--wide {
@@ -811,7 +820,7 @@ ol {
 .entourage-card__names:has(.entourage-card__name + .entourage-card__name) .entourage-card__name {
   font-size: 0.9rem;
   text-align: left;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .entourage-card__pair:has(.entourage-card__names .entourage-card__name + .entourage-card__name)
@@ -842,9 +851,12 @@ ol {
 
 .entourage-card__pair:has(.entourage-card__role) .entourage-card__names {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   column-gap: 1.5rem;
+  row-gap: 0.15rem;
   width: auto;
+  max-width: 100%;
 }
 
 .entourage-card__role {
@@ -864,8 +876,10 @@ ol {
 
 .entourage-card--center .entourage-card__names:has(.entourage-card__name + .entourage-card__name) {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   column-gap: 1.5rem;
+  row-gap: 0.15rem;
   width: max-content;
   max-width: 100%;
   margin-inline: auto;
@@ -878,13 +892,13 @@ ol {
 
 .entourage-card__columns {
   display: grid;
-  grid-template-columns: max-content max-content;
-  column-gap: 1.6rem;
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  column-gap: clamp(0.7rem, 3vw, 1.6rem);
   row-gap: 0.85rem;
   justify-content: center;
   justify-items: start;
-  width: max-content;
-  max-width: 100%;
+  width: 100%;
+  max-width: max-content;
   margin-inline: auto;
   text-align: left;
 }
@@ -892,7 +906,7 @@ ol {
 .entourage-card__columns .entourage-card__name {
   font-size: 0.9rem;
   text-align: left;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .arch-frame__note {
