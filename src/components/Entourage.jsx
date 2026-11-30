@@ -8,7 +8,7 @@ function EntourageCard({ group }) {
   const straight = group.wide && group.center && pairs.length > 1 && pairs.every((pair) => !pair.role);
 
   return (
-    <article className={`entourage-card${group.wide ? " entourage-card--wide" : ""}${group.center ? " entourage-card--center" : ""}${group.align === "center" ? " entourage-card--mid" : ""}`}>
+    <article className={`entourage-card${group.wide ? " entourage-card--wide" : ""}${group.center ? " entourage-card--center" : ""}`}>
       <p className="kicker">{group.title}</p>
       {straight ? (
         <div className="entourage-card__columns">

@@ -918,15 +918,6 @@ ol {
   min-width: 0;
 }
 
-.entourage-card--mid .entourage-card__columns {
-  justify-items: center;
-  text-align: center;
-}
-
-.entourage-card--mid .entourage-card__columns .entourage-card__name {
-  text-align: center;
-}
-
 .arch-frame__note {
   margin-top: 1.5rem;
 }

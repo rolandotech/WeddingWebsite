@@ -179,7 +179,6 @@ export const wedding = {
         title: "Principal Sponsors",
         wide: true,
         center: true,
-        align: "center",
         pairs: [
           ["Mr. Romeo Solivio", "Mrs. Daylin Solivio"],
           ["Mr. Domingo Arcillas", "Mrs. Maritess Arcillas"],
@@ -208,7 +207,7 @@ export const wedding = {
           ["Loven Jon Henares", "Charlene Villan"],
           ["Gale Alfaro", "Kasandra Remada"],
           ["Kazer Ca-as", "Jaimarie Ca-as"],
-          ["Brix Michael Wong", "Alyssa Pathy"],
+          ["Brix Michael Wong", "Alyssa Marie Pathy"],
           ["Darren Limaco", "Jan Marini Miravalles"],
           ["Mark Anjoe Daguno", "Ma. Erika Juban"],
           ["Abel Bayon", "Grace Ann Garcero"],
