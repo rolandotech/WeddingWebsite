@@ -732,18 +732,11 @@ ol {
   width: 6.5rem;
 }
 
-.swatch--photo img {
+.swatch--photo .swatch__color {
   width: 6.5rem;
   height: 6.5rem;
-  object-fit: cover;
   border-radius: 50%;
-}
-
-.swatch--photo i {
-  width: 1.4rem;
-  height: 1.4rem;
-  margin-top: -0.85rem;
-  border: 2px solid var(--white);
+  border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .dress-notes {

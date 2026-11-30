@@ -44,8 +44,7 @@ export default function DressCode() {
           <div className="palette palette--photos" aria-label="Guest colour palette">
             {dressCode.palette.map((tone) => (
               <figure className="swatch swatch--photo" key={tone.name}>
-                <img src={tone.image} alt="" />
-                <i style={{ background: tone.hex }} />
+                <i className="swatch__color" style={{ background: tone.hex }} />
                 <figcaption>{tone.name}</figcaption>
               </figure>
             ))}

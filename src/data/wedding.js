@@ -14,7 +14,7 @@ export const wedding = {
   },
   names: "Rolando & Danica",
   date: {
-    iso: "2026-12-18T13:00:00+08:00",
+    iso: "2026-12-18T14:00:00+08:00",
     display: "Friday, 18 December 2026",
     formal: "the eighteenth of December, two thousand twenty-six",
     short: "18 · 12 · 2026",
@@ -71,13 +71,13 @@ export const wedding = {
     {
       id: "ceremony",
       kicker: "The Ceremony",
-      time: "One o’clock in the afternoon",
+      time: "Two o’clock in the afternoon",
       place: "Sacred Heart Seminary and Shrine - Bacolod",
       venue: "Lizares Street",
       address: "MW5W+R4W, Lizares St, Bacolod, 6100 Negros Occidental",
       mapsUrl:
         "https://www.google.com/maps/place/Lupit+Church/@10.6599394,122.9451098,219m/data=!3m1!1e3!4m6!3m5!1s0x33aed1cae1de277d:0x5703603b1cf06e55!8m2!3d10.659613!4d122.9453265!16s%2Fg%2F11f3dg48rb?entry=ttu&g_ep=EgoyMDI2MTEwMy4wIKXMDSoASAFQAw%3D%3D",
-      note: "Guests are invited to be seated by 1:00 in the afternoon. The rite will last approximately forty-five minutes.",
+      note: "Guests are invited to be seated by 2:00 in the afternoon. The rite will last approximately forty-five minutes.",
       image: publicFile("venues/sacred-heart.png"),
     },
     {
@@ -95,8 +95,8 @@ export const wedding = {
   ],
   program: [
     { time: "1:00 PM", title: "Arrival", copy: "Guests are welcomed at Sacred Heart Seminary and Shrine on Lizares Street." },
-    { time: "1:00 PM", title: "Ceremony", copy: "The exchange of vows and rings." },
-    { time: "2:00 PM", title: "Photographs", copy: "Portraits with family after the rite." },
+    { time: "2:00 PM", title: "Ceremony", copy: "The exchange of vows and rings." },
+    { time: "4:00 PM", title: "Photographs", copy: "Portraits with family after the rite." },
     { time: "5:00 PM", title: "Reception", copy: "Guests gather at Garden Royale, Goldenfield Commercial Complex." },
     { time: "6:30 PM", title: "Dinner", copy: "A shared table, toasts, and the first dance." },
     { time: "8:00 PM", title: "Celebration", copy: "Dancing until the night grows quiet." },
@@ -153,12 +153,11 @@ export const wedding = {
       fit: "contain",
     },
     palette: [
-      { name: "Forest", hex: "#2a4735", image: img("photo-1441974231531-c6227db76b6e", "w=600&q=80") },
-      { name: "Sage", hex: "#8b9a7d", image: img("photo-1469474968028-56623f02e42e", "w=600&q=80") },
-      { name: "Ivory", hex: "#f6f1e7", image: img("photo-1515886657613-9f3515b0c78f", "w=600&q=80") },
-      { name: "Champagne", hex: "#d4c4aa", image: img("photo-1519741497674-611481863552", "w=600&q=80") },
-      { name: "Taupe", hex: "#8c6b4f", image: img("photo-1445205170230-11324d5434ae", "w=600&q=80") },
-      { name: "Beige", hex: "#e6dccb", image: img("photo-1524504388940-b1c1722653e1", "w=600&q=80") },
+      { name: "Forest", hex: "#2a4735" },
+      { name: "Sage", hex: "#8b9a7d" },
+      { name: "Champagne", hex: "#d4c4aa" },
+      { name: "Taupe", hex: "#8c6b4f" },
+      { name: "Beige", hex: "#e6dccb" },
     ],
     notes: [
       "We kindly request that all guests honor the dress code by avoiding overly casual attire such as slippers, denim, and jeans. Please avoid mini dresses.",

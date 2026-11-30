@@ -18,7 +18,7 @@ export default function Hero() {
           <p className="hero__dayline">
             <span>Friday</span>
             <strong>18</strong>
-            <span>1:00 PM</span>
+            <span>2:00 PM</span>
           </p>
           <p className="hero__year">2026</p>
         </div>
