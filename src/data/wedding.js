@@ -26,9 +26,9 @@ export const wedding = {
   hashtag: "#JRsealedtheDANdeal",
   hashtags: ["#JRsealedtheDANdeal"],
   song: publicFile("fairytale.m4a"),
-  rsvpBy: "November 30, 2026",
+  rsvpBy: "December 5, 2026",
   rsvpNote:
-    "We are so excited to celebrate our wedding day with you! To ensure an intimate and enjoyable experience for everyone, we have reserved seating for each guest individually. We kindly ask that each invitation is for ONE (1) PERSON ONLY. Please RSVP by November 30, 2026 to confirm your attendance. We can’t wait to share this unforgettable day with you!",
+    "We are so excited to celebrate our wedding day with you! To ensure an intimate and enjoyable experience for everyone, we have reserved seating for each guest individually. We kindly ask that each invitation is for ONE (1) PERSON ONLY. Please RSVP by December 5, 2026 to confirm your attendance. We can’t wait to share this unforgettable day with you!",
   intro:
     "In Bacolod, two families become one. With grateful hearts, we invite you to witness our vows at Sacred Heart Seminary and Shrine and to linger with us through an evening of warmth, music, and quiet joy.",
   welcome:
@@ -193,7 +193,7 @@ export const wedding = {
   faq: [
     {
       q: "RSVP",
-      a: "We are so excited to celebrate our wedding day with you! To ensure an intimate and enjoyable experience for everyone, we have reserved seating for each guest individually. We kindly ask that each invitation is for ONE (1) PERSON ONLY. Please RSVP by November 30, 2026 to confirm your attendance.",
+      a: "We are so excited to celebrate our wedding day with you! To ensure an intimate and enjoyable experience for everyone, we have reserved seating for each guest individually. We kindly ask that each invitation is for ONE (1) PERSON ONLY. Please RSVP by December 5, 2026 to confirm your attendance.",
     },
     {
       q: "Is there parking space available for my car?",
