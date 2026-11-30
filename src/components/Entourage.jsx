@@ -1,14 +1,39 @@
 import { wedding } from "../data/wedding";
 
 function EntourageCard({ group }) {
+  const pairs = (group.pairs ?? group.names.map((name) => [name])).map((pair) =>
+    Array.isArray(pair) ? { role: null, names: pair } : pair,
+  );
+
+  const straight = group.wide && group.center && pairs.every((pair) => !pair.role);
+
   return (
-    <article className="entourage-card">
+    <article className={`entourage-card${group.wide ? " entourage-card--wide" : ""}${group.center ? " entourage-card--center" : ""}`}>
       <p className="kicker">{group.title}</p>
-      {group.names.map((name) => (
-        <p className="entourage-card__name" key={name}>
-          {name}
-        </p>
-      ))}
+      {straight ? (
+        <div className="entourage-card__columns">
+          {pairs.map((pair) =>
+            pair.names.map((name) => (
+              <p className="entourage-card__name" key={name}>
+                {name}
+              </p>
+            )),
+          )}
+        </div>
+      ) : (
+        pairs.map((pair) => (
+          <div className="entourage-card__pair" key={pair.names.join(" ")}>
+            {pair.role ? <p className="entourage-card__role">{pair.role}</p> : null}
+            <div className="entourage-card__names">
+              {pair.names.map((name) => (
+                <p className="entourage-card__name" key={name}>
+                  {name}
+                </p>
+              ))}
+            </div>
+          </div>
+        ))
+      )}
     </article>
   );
 }

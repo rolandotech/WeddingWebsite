@@ -782,8 +782,117 @@ ol {
   margin-top: 1.2rem;
 }
 
+.entourage-card__name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.45;
+}
+
+.entourage-card--wide {
+  grid-column: 1 / -1;
+}
+
+.entourage-card__pair + .entourage-card__pair {
+  margin-top: 0.15rem;
+}
+
+.entourage-card__names:has(.entourage-card__name + .entourage-card__name) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1.2rem;
+  justify-items: start;
+  align-items: start;
+  width: min(100%, 32rem);
+  margin-inline: auto;
+  text-align: left;
+}
+
+.entourage-card__names:has(.entourage-card__name + .entourage-card__name) .entourage-card__name {
+  font-size: 0.9rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.entourage-card__pair:has(.entourage-card__names .entourage-card__name + .entourage-card__name)
+  + .entourage-card__pair:has(.entourage-card__names .entourage-card__name + .entourage-card__name) {
+  margin-top: 0.85rem;
+}
+
 .entourage-card__name + .entourage-card__name {
   margin-top: 0.15rem;
+}
+
+.entourage-card__names:has(.entourage-card__name + .entourage-card__name) .entourage-card__name + .entourage-card__name {
+  margin-top: 0;
+}
+
+.entourage-card__pair:has(.entourage-card__role) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.entourage-card__pair:has(.entourage-card__role) + .entourage-card__pair:has(.entourage-card__role) {
+  margin-top: 0.85rem;
+}
+
+.entourage-card__pair:has(.entourage-card__role) .entourage-card__names {
+  display: flex;
+  justify-content: center;
+  column-gap: 1.5rem;
+  width: auto;
+}
+
+.entourage-card__role {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-style: normal;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+}
+
+.entourage-card__pair:has(.entourage-card__role) .entourage-card__name {
+  text-align: center;
+}
+
+.entourage-card--center .entourage-card__names:has(.entourage-card__name + .entourage-card__name) {
+  display: flex;
+  justify-content: center;
+  column-gap: 1.5rem;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.entourage-card--center .entourage-card__names:has(.entourage-card__name + .entourage-card__name) .entourage-card__name {
+  font-size: 1.12rem;
+  text-align: center;
+}
+
+.entourage-card__columns {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 1.6rem;
+  row-gap: 0.85rem;
+  justify-content: center;
+  justify-items: start;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.entourage-card__columns .entourage-card__name {
+  font-size: 0.9rem;
+  text-align: left;
+  white-space: nowrap;
 }
 
 .arch-frame__note {

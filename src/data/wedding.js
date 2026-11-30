@@ -175,12 +175,65 @@ export const wedding = {
       { title: "Parents of the Bride", names: ["Mr. Danilo Galas", "Mrs. Daisy Galas"] },
     ],
     party: [
-      { title: "Principal Sponsors", names: ["To be presented"] },
-      { title: "Secondary Sponsors", names: ["To be presented"] },
-      { title: "Best Man and Maid of Honor", names: ["To be presented"] },
-      { title: "Groomsmen and Bridesmaids", names: ["To be presented"] },
-      { title: "Junior Bridesmaids", names: ["To be presented"] },
-      { title: "Ring Bearer and Coin Bearer", names: ["To be presented"] },
+      {
+        title: "Principal Sponsors",
+        wide: true,
+        pairs: [
+          ["Mr. Romeo Solivio", "Mrs. Daylin Solivio"],
+          ["Mr. Domingo Arcillas", "Mrs. Maritess Arcillas"],
+          ["Mr. Janito Parreño", "Mrs. Consuelo Parreño"],
+          ["Mr. Romel Galas", "Mrs. Honeyleen Galas"],
+          ["Mr. Willo Talde", "Mrs. Ofelia Talde"],
+          ["Mr. Nimrod Mendoza", "Mrs. Antonietta Yap"],
+          ["Mrs. Amalia Peters", "Mrs. Marissa Rodriguez"],
+        ],
+      },
+      {
+        title: "Secondary Sponsors",
+        wide: true,
+        pairs: [
+          { role: "Candle", names: ["Arnel Celis", "Joy Wong"] },
+          { role: "Veil", names: ["Melvin Aungon", "Catherine Aungon"] },
+          { role: "Cord", names: ["Denmark Dano", "Leizyl Dano"] },
+        ],
+      },
+      { title: "Best Man and Maid of Honor", center: true, pairs: [["Arman Jacolbe", "Janica Parreño"]] },
+      {
+        title: "Groomsmen and Bridesmaids",
+        wide: true,
+        center: true,
+        pairs: [
+          ["Loven Jon Henares", "Charlene Villan"],
+          ["Gale Alfaro", "Kasandra Remada"],
+          ["Kazer Ca-as", "Jaimarie Ca-as"],
+          ["Brix Michael Wong", "Alyssa Pathy"],
+          ["Darren Limaco", "Jan Marini Miravalles"],
+          ["Mark Anjoe Daguno", "Ma. Erika Juban"],
+          ["Abel Bayon", "Grace Ann Garcero"],
+          ["John Louie Antoque", "Marryben Pescador"],
+          ["James Richardson Santiago", "Sheena Jane Besa"],
+        ],
+      },
+      {
+        title: "Junior Bridesmaids",
+        names: ["Desiree Marian Galas", "Dianne Grace Galas", "Kyla Marie Morales"],
+      },
+      {
+        title: "Ring Bearer and Coin Bearer",
+        center: true,
+        pairs: [["Luke Adam Inventor", "Isaiah Thomas Morales"]],
+      },
+      {
+        title: "Officiating Priests",
+        names: ["Rev. Fr. Segundo Chua III", "Rev. Fr. Darcy Galas"],
+      },
+      {
+        title: "Offertory",
+        pairs: [
+          { role: "Bread", names: ["Remedios Morales"] },
+          { role: "Wine", names: ["Marco Mendoza"] },
+        ],
+      },
     ],
   },
   registry: {
