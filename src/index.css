@@ -741,12 +741,34 @@ ol {
 }
 
 .arch-frame__inner {
+  position: relative;
+  overflow: hidden;
   border: 1px solid rgba(196, 165, 116, 0.75);
   border-radius: 50% 50% 4px 4px / 7.1rem 7.1rem 4px 4px;
   padding: 5.6rem 0.85rem 2.1rem;
   background: linear-gradient(180deg, #fffdf9 0%, #f6f1e7 100%);
   max-width: 100%;
   min-width: 0;
+}
+
+.arch-frame__watermark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+  opacity: 0.36;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+.arch-frame__inner > :not(.arch-frame__watermark) {
+  position: relative;
+  z-index: 1;
 }
 
 .arch-frame__crest {
@@ -776,7 +798,7 @@ ol {
 .arch-frame .entourage-card {
   border: 1px solid rgba(196, 165, 116, 0.45);
   padding: 1.15rem 0.75rem 1.25rem;
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.78);
   min-width: 0;
   max-width: 100%;
 }

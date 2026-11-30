@@ -52,6 +52,11 @@ export default function Entourage() {
             <circle cx="70" cy="48" r="2.2" fill="#c4a574" />
           </svg>
           <div className="arch-frame__inner">
+            <img
+              className="arch-frame__watermark"
+              src={`${import.meta.env.BASE_URL}monogram.png`}
+              alt=""
+            />
             <header className="section-header">
               <h2 className="section-title">Presenting our parents, sponsors and entourage</h2>
             </header>
