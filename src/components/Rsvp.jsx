@@ -32,7 +32,7 @@ export default function Rsvp() {
   };
 
   return (
-    <section className="section section--white" id="rsvp">
+    <section className="section section--sage" id="rsvp">
       <div className="wrap rsvp-layout">
         <div>
           <header className="section-header" style={{ textAlign: "left" }}>

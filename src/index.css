@@ -859,16 +859,38 @@ ol {
 
 .program-item {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
+  grid-template-columns: 8.6rem 1fr;
+  align-items: start;
   gap: 1rem;
   padding: 1rem 0;
   border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.program-item__when {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .program-item__time {
   font-family: var(--font-ui);
   letter-spacing: 0.08em;
   font-size: 0.9rem;
+}
+
+.program-item__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.program-item__mark {
+  width: 2.05rem;
+  height: 2.05rem;
+  flex: none;
+  overflow: visible;
+  filter: drop-shadow(0 1.5px 1px rgba(42, 51, 40, 0.3));
 }
 
 .program-item h3 {
@@ -995,6 +1017,7 @@ ol {
 .form-card,
 .wish-form {
   background: var(--white);
+  color: var(--ink);
   padding: 1.6rem 1.3rem 1.8rem;
 }
 
