@@ -178,6 +178,8 @@ export const wedding = {
       {
         title: "Principal Sponsors",
         wide: true,
+        center: true,
+        align: "center",
         pairs: [
           ["Mr. Romeo Solivio", "Mrs. Daylin Solivio"],
           ["Mr. Domingo Arcillas", "Mrs. Maritess Arcillas"],
@@ -197,7 +199,7 @@ export const wedding = {
           { role: "Cord", names: ["Denmark Dano", "Leizyl Dano"] },
         ],
       },
-      { title: "Best Man and Maid of Honor", center: true, pairs: [["Arman Jacolbe", "Janica Parreño"]] },
+      { title: "Best Man and Maid of Honor", wide: true, center: true, pairs: [["Arman Jacolbe", "Janica Parreño"]] },
       {
         title: "Groomsmen and Bridesmaids",
         wide: true,

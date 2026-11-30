@@ -5,10 +5,10 @@ function EntourageCard({ group }) {
     Array.isArray(pair) ? { role: null, names: pair } : pair,
   );
 
-  const straight = group.wide && group.center && pairs.every((pair) => !pair.role);
+  const straight = group.wide && group.center && pairs.length > 1 && pairs.every((pair) => !pair.role);
 
   return (
-    <article className={`entourage-card${group.wide ? " entourage-card--wide" : ""}${group.center ? " entourage-card--center" : ""}`}>
+    <article className={`entourage-card${group.wide ? " entourage-card--wide" : ""}${group.center ? " entourage-card--center" : ""}${group.align === "center" ? " entourage-card--mid" : ""}`}>
       <p className="kicker">{group.title}</p>
       {straight ? (
         <div className="entourage-card__columns">
