@@ -25,19 +25,16 @@ export default function Welcome() {
       if (Number.isFinite(audio.duration)) setDuration(audio.duration);
       setReady(true);
     };
-    const onEnd = () => setPlaying(false);
     const onErr = () => setReady(false);
     audio.addEventListener("timeupdate", onTime);
     audio.addEventListener("loadedmetadata", onMeta);
     audio.addEventListener("canplay", onMeta);
-    audio.addEventListener("ended", onEnd);
     audio.addEventListener("error", onErr);
     if (audio.readyState >= 1) onMeta();
     return () => {
       audio.removeEventListener("timeupdate", onTime);
       audio.removeEventListener("loadedmetadata", onMeta);
       audio.removeEventListener("canplay", onMeta);
-      audio.removeEventListener("ended", onEnd);
       audio.removeEventListener("error", onErr);
     };
   }, []);
@@ -57,7 +54,7 @@ export default function Welcome() {
   return (
     <section className="welcome-band" id="welcome">
       <div className="wrap">
-        <audio ref={audioRef} src={wedding.song} preload="metadata" />
+        <audio ref={audioRef} src={wedding.song} preload="metadata" loop />
         <div className="song-player">
           <button
             type="button"
