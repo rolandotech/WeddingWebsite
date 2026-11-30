@@ -728,6 +728,79 @@ ol {
   margin-top: 0.4rem;
 }
 
+.arch-frame {
+  position: relative;
+  margin-top: 2.2rem;
+  padding: 0.45rem;
+  border: 1px solid var(--gold);
+  border-radius: 50% 50% 6px 6px / 7.5rem 7.5rem 6px 6px;
+  background: #f8f3ea;
+}
+
+.arch-frame__inner {
+  border: 1px solid rgba(196, 165, 116, 0.75);
+  border-radius: 50% 50% 4px 4px / 7.1rem 7.1rem 4px 4px;
+  padding: 5.6rem 1.2rem 2.1rem;
+  background: linear-gradient(180deg, #fffdf9 0%, #f6f1e7 100%);
+}
+
+.arch-frame__crest {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  width: 7.4rem;
+  height: auto;
+  transform: translate(-50%, -62%);
+}
+
+.arch-frame .section-title {
+  font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+  line-height: 1.45;
+}
+
+.arch-frame .section-header::after {
+  content: "";
+  display: block;
+  width: 4.2rem;
+  height: 1px;
+  margin: 1rem auto 0;
+  background: var(--gold);
+}
+
+.arch-frame .entourage-card {
+  border: 1px solid rgba(196, 165, 116, 0.45);
+  padding: 1.15rem 0.9rem 1.25rem;
+  background: var(--white);
+}
+
+.arch-frame .entourage-card .kicker {
+  line-height: 1.45;
+}
+
+.entourage-grid--party {
+  margin-top: 1.2rem;
+}
+
+.entourage-card__name + .entourage-card__name {
+  margin-top: 0.15rem;
+}
+
+.arch-frame__note {
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 760px) {
+  .arch-frame {
+    border-radius: 50% 50% 8px 8px / 10.5rem 10.5rem 8px 8px;
+  }
+
+  .arch-frame__inner {
+    border-radius: 50% 50% 6px 6px / 10rem 10rem 6px 6px;
+    padding: 6.4rem 2rem 2.6rem;
+  }
+}
+
 .palette--photos {
   align-items: start;
 }

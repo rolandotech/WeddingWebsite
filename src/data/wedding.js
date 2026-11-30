@@ -171,10 +171,17 @@ export const wedding = {
   ],
   entourage: {
     parents: [
-      { title: "Parents of the Groom", names: "To be presented" },
-      { title: "Parents of the Bride", names: "To be presented" },
+      { title: "Parents of the Groom", names: ["Mr. Rolando Mendoza Sr.", "Mrs. Erlinda Mendoza"] },
+      { title: "Parents of the Bride", names: ["Mr. Danilo Galas", "Mrs. Daisy Galas"] },
     ],
-    sponsors: "Principal sponsors will be presented on the day.",
+    party: [
+      { title: "Principal Sponsors", names: ["To be presented"] },
+      { title: "Secondary Sponsors", names: ["To be presented"] },
+      { title: "Best Man and Maid of Honor", names: ["To be presented"] },
+      { title: "Groomsmen and Bridesmaids", names: ["To be presented"] },
+      { title: "Junior Bridesmaids", names: ["To be presented"] },
+      { title: "Ring Bearer and Coin Bearer", names: ["To be presented"] },
+    ],
   },
   registry: {
     intro:
