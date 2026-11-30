@@ -683,6 +683,10 @@ ol {
   margin: 0.4rem 0 1.2rem;
 }
 
+.sponsor-block + .sponsor-block {
+  margin-top: 2.6rem;
+}
+
 .sponsor-grid,
 .entourage-grid {
   display: grid;

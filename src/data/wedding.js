@@ -136,6 +136,18 @@ export const wedding = {
       image: img("photo-1515886657613-9f3515b0c78f", "w=900&q=80"),
       alt: "Sample look: beige long dress",
     },
+    secondaryNinong: {
+      title: "Ninong",
+      copy: "White long-sleeve barong, black pants and shoes",
+      image: img("photo-1617137968427-85924c800a22", "w=900&q=80"),
+      alt: "Sample look: white long-sleeve barong with black trousers",
+    },
+    secondaryNinang: {
+      title: "Ninang",
+      copy: "Beige long dress",
+      image: img("photo-1515886657613-9f3515b0c78f", "w=900&q=80"),
+      alt: "Sample look: beige long dress",
+    },
     palette: [
       { name: "Forest", hex: "#2a4735", image: img("photo-1441974231531-c6227db76b6e", "w=600&q=80") },
       { name: "Sage", hex: "#8b9a7d", image: img("photo-1469474968028-56623f02e42e", "w=600&q=80") },

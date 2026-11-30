@@ -10,18 +10,26 @@ export default function DressCode() {
           <h2 className="section-title">Dress Code</h2>
         </header>
 
-        <div className="sponsor-block">
-          <h3 className="subhead">Principal Sponsors</h3>
-          <div className="sponsor-grid">
-            {[dressCode.ninong, dressCode.ninang].map((person) => (
-              <article className="look-card" key={person.title}>
-                <img src={person.image} alt={person.alt} />
-                <p className="kicker">{person.title}</p>
-                <p>{person.copy}</p>
-              </article>
-            ))}
+        {[
+          { title: "Principal Sponsors", looks: [dressCode.ninong, dressCode.ninang] },
+          {
+            title: "Secondary Sponsors",
+            looks: [dressCode.secondaryNinong, dressCode.secondaryNinang],
+          },
+        ].map((group) => (
+          <div className="sponsor-block" key={group.title}>
+            <h3 className="subhead">{group.title}</h3>
+            <div className="sponsor-grid">
+              {group.looks.map((person) => (
+                <article className="look-card" key={`${group.title}-${person.title}`}>
+                  <img src={person.image} alt={person.alt} />
+                  <p className="kicker">{person.title}</p>
+                  <p>{person.copy}</p>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
 
         <div className="guest-block">
           <h3 className="subhead">Guests</h3>
