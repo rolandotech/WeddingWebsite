@@ -411,6 +411,11 @@ ol {
   background: var(--paper);
 }
 
+#timeline {
+  background: var(--cream);
+  border-top: 0.7rem solid var(--white);
+}
+
 .band-title {
   text-align: center;
   font-size: clamp(1.5rem, 3vw, 2.1rem);
@@ -948,10 +953,15 @@ ol {
 
 .faq-item {
   background: var(--white);
+  color: var(--ink);
   border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   cursor: pointer;
   list-style: none;
   padding: 1rem 1.1rem;
@@ -959,8 +969,24 @@ ol {
   letter-spacing: 0.03em;
 }
 
-.faq-item summary::-webkit-details-marker {
+.faq-item summary::-webkit-details-marker,
+.faq-item summary::marker {
   display: none;
+  content: "";
+}
+
+.faq-item summary::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-0.15rem);
+}
+
+.faq-item[open] summary::after {
+  transform: rotate(225deg) translateY(-0.12rem);
 }
 
 .faq-item p {

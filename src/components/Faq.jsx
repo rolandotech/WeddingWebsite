@@ -2,7 +2,7 @@ import { wedding } from "../data/wedding";
 
 export default function Faq() {
   return (
-    <section className="section section--paper" id="faq">
+    <section className="section section--sage" id="faq">
       <div className="wrap">
         <header className="section-header">
           <h2 className="section-title">Your Questions Answered</h2>
