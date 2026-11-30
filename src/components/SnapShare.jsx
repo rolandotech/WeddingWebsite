@@ -8,7 +8,7 @@ export default function SnapShare() {
           <h2 className="section-title">Snap and Share</h2>
           <p className="section-subtitle">
             After our unplugged ceremony, help us capture and share our precious moments using our
-            official hashtags
+            official hashtag
           </p>
           <p className="hashtag" style={{ color: "var(--peach)" }}>
             {wedding.hashtags.join("  ·  ")}

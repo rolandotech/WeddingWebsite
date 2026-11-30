@@ -11,7 +11,11 @@ export default function DressCode() {
         </header>
 
         {[
-          { title: "Principal Sponsors", looks: [dressCode.ninong, dressCode.ninang] },
+          {
+            title: "Principal Sponsors",
+            looks: [dressCode.ninong, dressCode.ninang],
+            showLabels: true,
+          },
           {
             title: "Secondary Sponsors",
             looks: [dressCode.secondaryNinong, dressCode.secondaryNinang],
@@ -21,9 +25,13 @@ export default function DressCode() {
             <h3 className="subhead">{group.title}</h3>
             <div className="sponsor-grid">
               {group.looks.map((person) => (
-                <article className="look-card" key={`${group.title}-${person.title}`}>
-                  <img src={person.image} alt={person.alt} />
-                  <p className="kicker">{person.title}</p>
+                <article className="look-card" key={`${group.title}-${person.copy}`}>
+                  <img
+                    src={person.image}
+                    alt={person.alt}
+                    className={person.fit === "contain" ? "look-card__fit" : undefined}
+                  />
+                  {group.showLabels ? <p className="kicker">{person.title}</p> : null}
                   <p>{person.copy}</p>
                 </article>
               ))}

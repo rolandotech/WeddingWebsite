@@ -77,7 +77,7 @@ export default function Welcome() {
         </p>
         <h2 className="welcome-band__title">Welcome to our wedding website</h2>
         <p className="welcome-band__copy">{wedding.welcome}</p>
-        <p className="welcome-band__hash-label">Please use our wedding hashtags:</p>
+        <p className="welcome-band__hash-label">Please use our wedding hashtag:</p>
         <p className="welcome-band__hash">{wedding.hashtags.join("  ·  ")}</p>
       </div>
     </section>

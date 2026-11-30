@@ -714,6 +714,11 @@ ol {
   margin-bottom: 0.9rem;
 }
 
+.look-card img.look-card__fit {
+  object-fit: contain;
+  background: var(--white);
+}
+
 .look-card .kicker,
 .entourage-card .kicker {
   margin-top: 0.4rem;
