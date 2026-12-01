@@ -12,6 +12,8 @@ dist
 WeddingWebsite
 dist-ssr
 *.local
+.env
+public/mail-config.php
 
 # Editor directories and files
 .vscode/*

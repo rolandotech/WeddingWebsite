@@ -1307,6 +1307,11 @@ ol {
   padding: 2rem 1rem;
 }
 
+.form-error {
+  color: #8a1f1f;
+  font-size: 0.95rem;
+}
+
 .rsvp-layout,
 .wishes-layout {
   display: grid;

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocalList } from "../hooks/useLocalList";
+import { sendForm } from "../lib/sendForm";
 import { wedding } from "../data/wedding";
 
 const empty = {
@@ -14,21 +15,39 @@ export default function Rsvp() {
   const [, addReply] = useLocalList("rd-rsvp");
   const [form, setForm] = useState(empty);
   const [done, setDone] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const onChange = (event) => {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
-    addReply({
-      ...form,
-      guests: "1",
-      id: crypto.randomUUID(),
-      createdAt: new Date().toISOString(),
-    });
-    setDone(true);
+    setError("");
+    setSending(true);
+    try {
+      await sendForm({
+        type: "rsvp",
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        attending: form.attending,
+        message: form.message,
+      });
+      addReply({
+        ...form,
+        guests: "1",
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString(),
+      });
+      setDone(true);
+    } catch (err) {
+      setError(err.message || "Could not send your reply. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -109,8 +128,9 @@ export default function Rsvp() {
                   </label>
                 </div>
               </fieldset>
-              <button className="btn btn--solid" type="submit">
-                S u b m i t
+              {error ? <p className="form-error">{error}</p> : null}
+              <button className="btn btn--solid" type="submit" disabled={sending}>
+                {sending ? "Sending…" : "S u b m i t"}
               </button>
             </div>
           </form>
