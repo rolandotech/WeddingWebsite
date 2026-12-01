@@ -2,7 +2,7 @@ export async function sendForm(payload) {
   const base = import.meta.env.BASE_URL.endsWith("/")
     ? import.meta.env.BASE_URL
     : `${import.meta.env.BASE_URL}/`;
-  const response = await fetch(`${base}send-form.php`, {
+  const response = await fetch(`${base}api/send-form`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),

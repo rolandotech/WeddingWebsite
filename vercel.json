@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/send-form.php", "destination": "/api/send-form" }
+  ]
+}
