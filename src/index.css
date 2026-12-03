@@ -252,10 +252,15 @@ ol {
   inset: 0;
 }
 
+.hero__media {
+  background: #1c2830;
+}
+
 .hero__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .hero__veil {
@@ -986,7 +991,7 @@ ol {
 
 #picture-one img {
   object-fit: cover;
-  object-position: center 28%;
+  object-position: center 70%;
 }
 
 #picture-two img {
@@ -1165,6 +1170,56 @@ ol {
   width: 100%;
   height: 14rem;
   object-fit: cover;
+}
+
+.gallery-carousel {
+  display: none;
+}
+
+@media (max-width: 799px) {
+  .gallery-grid,
+  .gallery-more {
+    display: none;
+  }
+
+  .gallery-carousel {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+
+  .gallery-carousel__slide {
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+    width: 100%;
+    touch-action: pan-y;
+  }
+
+  .gallery-carousel__slide img {
+    width: 100%;
+    height: min(68svh, 32rem);
+    object-fit: cover;
+  }
+
+  .gallery-carousel__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .gallery-carousel__nav button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+  }
 }
 
 .lightbox {

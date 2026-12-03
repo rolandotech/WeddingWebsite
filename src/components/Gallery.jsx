@@ -1,13 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { wedding } from "../data/wedding";
 
-const PAGE_SIZE = 15;
+const PAGE_SIZE = 9;
 
 export default function Gallery() {
   const [active, setActive] = useState(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [slide, setSlide] = useState(0);
+  const swipe = useRef(null);
   const photos = wedding.gallery.slice(0, visibleCount);
   const hasMore = visibleCount < wedding.gallery.length;
+  const total = wedding.gallery.length;
+
+  const stepSlide = (direction) => {
+    setSlide((index) => (index + direction + total) % total);
+  };
 
   useEffect(() => {
     if (active === null) return undefined;
@@ -49,9 +56,43 @@ export default function Gallery() {
             </button>
           ))}
         </div>
+        <div className="gallery-carousel" aria-roledescription="carousel" aria-label="Pre-nup photos">
+          <button
+            className="gallery-carousel__slide"
+            type="button"
+            onPointerDown={(event) => {
+              swipe.current = { x: event.clientX, moved: false };
+            }}
+            onPointerUp={(event) => {
+              if (!swipe.current) return;
+              const delta = event.clientX - swipe.current.x;
+              swipe.current.moved = Math.abs(delta) > 40;
+              if (delta <= -40) stepSlide(1);
+              if (delta >= 40) stepSlide(-1);
+            }}
+            onClick={() => {
+              if (swipe.current?.moved) return;
+              setActive(slide);
+            }}
+            aria-label={`Open photograph: ${wedding.gallery[slide].alt}`}
+          >
+            <img src={wedding.gallery[slide].src} alt={wedding.gallery[slide].alt} />
+          </button>
+          <div className="gallery-carousel__nav">
+            <button type="button" onClick={() => stepSlide(-1)}>
+              Previous
+            </button>
+            <span>
+              {slide + 1} / {total}
+            </span>
+            <button type="button" onClick={() => stepSlide(1)}>
+              Next
+            </button>
+          </div>
+        </div>
         {hasMore ? (
           <button
-            className="btn"
+            className="btn gallery-more"
             type="button"
             onClick={() =>
               setVisibleCount((count) => Math.min(count + PAGE_SIZE, wedding.gallery.length))
