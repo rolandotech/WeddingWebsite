@@ -4,15 +4,35 @@ import { wedding } from "../data/wedding";
 const PAGE_SIZE = 9;
 
 export default function Gallery() {
-  const [active, setActive] = useState(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [viewer, setViewer] = useState(null);
   const [frame, setFrame] = useState({ current: 0, previous: null, direction: 1 });
   const swipe = useRef(null);
+  const slideSwipe = useRef(null);
   const photos = wedding.gallery.slice(0, visibleCount);
   const hasMore = visibleCount < wedding.gallery.length;
   const total = wedding.gallery.length;
-  const currentPhoto = wedding.gallery[frame.current];
-  const previousPhoto = frame.previous === null ? null : wedding.gallery[frame.previous];
+  const currentPhoto = viewer ? wedding.gallery[viewer.current] : null;
+  const previousPhoto = viewer?.previous === null || viewer?.previous === undefined
+    ? null
+    : wedding.gallery[viewer.previous];
+  const slidePhoto = wedding.gallery[frame.current];
+  const leavingSlide = frame.previous === null ? null : wedding.gallery[frame.previous];
+
+  const openAt = (index) => {
+    setViewer({ current: index, previous: null, direction: 1 });
+  };
+
+  const stepViewer = (direction) => {
+    setViewer((viewer) => {
+      if (!viewer) return viewer;
+      return {
+        current: (viewer.current + direction + total) % total,
+        previous: viewer.current,
+        direction,
+      };
+    });
+  };
 
   const stepSlide = (direction) => {
     setFrame((frame) => ({
@@ -29,7 +49,7 @@ export default function Gallery() {
 
     const start = () => {
       window.clearInterval(timer);
-      if (!mobile.matches || active !== null || reduced.matches) return;
+      if (!mobile.matches || viewer || reduced.matches) return;
       timer = window.setInterval(() => {
         setFrame((frame) => ({
           current: (frame.current + 1) % total,
@@ -45,19 +65,24 @@ export default function Gallery() {
       window.clearInterval(timer);
       mobile.removeEventListener("change", start);
     };
-  }, [active, frame.current, total]);
+  }, [viewer, frame.current, total]);
 
   useEffect(() => {
-    if (active === null) return undefined;
+    if (!viewer) return undefined;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduced.matches) return undefined;
+
+    const timer = window.setInterval(() => stepViewer(1), 4000);
+    return () => window.clearInterval(timer);
+  }, [viewer?.current]);
+
+  useEffect(() => {
+    if (!viewer) return undefined;
 
     const onKey = (event) => {
-      if (event.key === "Escape") setActive(null);
-      if (event.key === "ArrowRight") {
-        setActive((index) => (index + 1) % wedding.gallery.length);
-      }
-      if (event.key === "ArrowLeft") {
-        setActive((index) => (index - 1 + wedding.gallery.length) % wedding.gallery.length);
-      }
+      if (event.key === "Escape") setViewer(null);
+      if (event.key === "ArrowRight") stepViewer(1);
+      if (event.key === "ArrowLeft") stepViewer(-1);
     };
 
     window.addEventListener("keydown", onKey);
@@ -66,7 +91,7 @@ export default function Gallery() {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [active]);
+  }, [viewer?.current]);
 
   return (
     <section className="section section--white gallery-section" id="gallery">
@@ -80,47 +105,58 @@ export default function Gallery() {
               className="gallery-item"
               type="button"
               key={photo.src}
-              onClick={() => setActive(index)}
+              onClick={() => openAt(index)}
               aria-label={`Open photograph: ${photo.alt}`}
             >
               <img src={photo.src} alt={photo.alt} loading="lazy" />
             </button>
           ))}
         </div>
+        {hasMore ? (
+          <button
+            className="btn gallery-more"
+            type="button"
+            onClick={() =>
+              setVisibleCount((count) => Math.min(count + PAGE_SIZE, wedding.gallery.length))
+            }
+          >
+            Load more
+          </button>
+        ) : null}
         <div className="gallery-carousel" aria-roledescription="carousel" aria-label="Pre-nup photos">
           <button
             className="gallery-carousel__slide"
             type="button"
             onPointerDown={(event) => {
-              swipe.current = { x: event.clientX, moved: false };
+              slideSwipe.current = { x: event.clientX, moved: false };
             }}
             onPointerUp={(event) => {
-              if (!swipe.current) return;
-              const delta = event.clientX - swipe.current.x;
-              swipe.current.moved = Math.abs(delta) > 40;
+              if (!slideSwipe.current) return;
+              const delta = event.clientX - slideSwipe.current.x;
+              slideSwipe.current.moved = Math.abs(delta) > 40;
               if (delta <= -40) stepSlide(1);
               if (delta >= 40) stepSlide(-1);
             }}
             onClick={() => {
-              if (swipe.current?.moved) return;
-              setActive(frame.current);
+              if (slideSwipe.current?.moved) return;
+              openAt(frame.current);
             }}
-            aria-label={`Open photograph: ${currentPhoto.alt}`}
+            aria-label={`Open photograph: ${slidePhoto.alt}`}
           >
             <span className="gallery-carousel__stage">
-              {previousPhoto ? (
+              {leavingSlide ? (
                 <img
                   className={`gallery-carousel__photo is-leaving ${frame.direction > 0 ? "is-next" : "is-prev"}`}
-                  src={previousPhoto.src}
+                  src={leavingSlide.src}
                   alt=""
                   onAnimationEnd={() => setFrame((frame) => ({ ...frame, previous: null }))}
                 />
               ) : null}
               <img
-                className={`gallery-carousel__photo${previousPhoto ? ` is-entering ${frame.direction > 0 ? "is-next" : "is-prev"}` : ""}`}
-                key={currentPhoto.src}
-                src={currentPhoto.src}
-                alt={currentPhoto.alt}
+                className={`gallery-carousel__photo${leavingSlide ? ` is-entering ${frame.direction > 0 ? "is-next" : "is-prev"}` : ""}`}
+                key={slidePhoto.src}
+                src={slidePhoto.src}
+                alt={slidePhoto.alt}
               />
             </span>
           </button>
@@ -136,42 +172,50 @@ export default function Gallery() {
             </button>
           </div>
         </div>
-        {hasMore ? (
-          <button
-            className="btn gallery-more"
-            type="button"
-            onClick={() =>
-              setVisibleCount((count) => Math.min(count + PAGE_SIZE, wedding.gallery.length))
-            }
-          >
-            Load more
-          </button>
-        ) : null}
       </div>
-      {active !== null ? (
+      {viewer && currentPhoto ? (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer">
           <div className="lightbox__toolbar">
-            <button type="button" onClick={() => setActive(null)}>
+            <button type="button" onClick={() => setViewer(null)}>
               Close
             </button>
           </div>
-          <img src={wedding.gallery[active].src} alt={wedding.gallery[active].alt} />
+          <div
+            className="lightbox__stage"
+            onPointerDown={(event) => {
+              swipe.current = { x: event.clientX, moved: false };
+            }}
+            onPointerUp={(event) => {
+              if (!swipe.current) return;
+              const delta = event.clientX - swipe.current.x;
+              swipe.current.moved = Math.abs(delta) > 40;
+              if (delta <= -40) stepViewer(1);
+              if (delta >= 40) stepViewer(-1);
+            }}
+          >
+            {previousPhoto ? (
+              <img
+                className={`lightbox__photo is-leaving ${viewer.direction > 0 ? "is-next" : "is-prev"}`}
+                src={previousPhoto.src}
+                alt=""
+                onAnimationEnd={() => setViewer((viewer) => (viewer ? { ...viewer, previous: null } : viewer))}
+              />
+            ) : null}
+            <img
+              className={`lightbox__photo${previousPhoto ? ` is-entering ${viewer.direction > 0 ? "is-next" : "is-prev"}` : ""}`}
+              key={currentPhoto.src}
+              src={currentPhoto.src}
+              alt={currentPhoto.alt}
+            />
+          </div>
           <div className="lightbox__nav">
-            <button
-              type="button"
-              onClick={() =>
-                setActive((index) => (index - 1 + wedding.gallery.length) % wedding.gallery.length)
-              }
-            >
+            <button type="button" onClick={() => stepViewer(-1)}>
               Previous
             </button>
             <span>
-              {active + 1} / {wedding.gallery.length}
+              {viewer.current + 1} / {total}
             </span>
-            <button
-              type="button"
-              onClick={() => setActive((index) => (index + 1) % wedding.gallery.length)}
-            >
+            <button type="button" onClick={() => stepViewer(1)}>
               Next
             </button>
           </div>
