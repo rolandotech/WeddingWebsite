@@ -263,6 +263,12 @@ ol {
   object-position: center;
 }
 
+@media (min-width: 760px) {
+  .hero__media img {
+    object-fit: cover;
+  }
+}
+
 .hero__veil {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.35) 70%);
 }
