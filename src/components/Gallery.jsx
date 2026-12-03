@@ -6,14 +6,20 @@ const PAGE_SIZE = 9;
 export default function Gallery() {
   const [active, setActive] = useState(null);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
-  const [slide, setSlide] = useState(0);
+  const [frame, setFrame] = useState({ current: 0, previous: null, direction: 1 });
   const swipe = useRef(null);
   const photos = wedding.gallery.slice(0, visibleCount);
   const hasMore = visibleCount < wedding.gallery.length;
   const total = wedding.gallery.length;
+  const currentPhoto = wedding.gallery[frame.current];
+  const previousPhoto = frame.previous === null ? null : wedding.gallery[frame.previous];
 
   const stepSlide = (direction) => {
-    setSlide((index) => (index + direction + total) % total);
+    setFrame((frame) => ({
+      current: (frame.current + direction + total) % total,
+      previous: frame.current,
+      direction,
+    }));
   };
 
   useEffect(() => {
@@ -25,7 +31,11 @@ export default function Gallery() {
       window.clearInterval(timer);
       if (!mobile.matches || active !== null || reduced.matches) return;
       timer = window.setInterval(() => {
-        setSlide((index) => (index + 1) % total);
+        setFrame((frame) => ({
+          current: (frame.current + 1) % total,
+          previous: frame.current,
+          direction: 1,
+        }));
       }, 4000);
     };
 
@@ -35,7 +45,7 @@ export default function Gallery() {
       window.clearInterval(timer);
       mobile.removeEventListener("change", start);
     };
-  }, [active, slide, total]);
+  }, [active, frame.current, total]);
 
   useEffect(() => {
     if (active === null) return undefined;
@@ -93,18 +103,33 @@ export default function Gallery() {
             }}
             onClick={() => {
               if (swipe.current?.moved) return;
-              setActive(slide);
+              setActive(frame.current);
             }}
-            aria-label={`Open photograph: ${wedding.gallery[slide].alt}`}
+            aria-label={`Open photograph: ${currentPhoto.alt}`}
           >
-            <img key={wedding.gallery[slide].src} src={wedding.gallery[slide].src} alt={wedding.gallery[slide].alt} />
+            <span className="gallery-carousel__stage">
+              {previousPhoto ? (
+                <img
+                  className={`gallery-carousel__photo is-leaving ${frame.direction > 0 ? "is-next" : "is-prev"}`}
+                  src={previousPhoto.src}
+                  alt=""
+                  onAnimationEnd={() => setFrame((frame) => ({ ...frame, previous: null }))}
+                />
+              ) : null}
+              <img
+                className={`gallery-carousel__photo${previousPhoto ? ` is-entering ${frame.direction > 0 ? "is-next" : "is-prev"}` : ""}`}
+                key={currentPhoto.src}
+                src={currentPhoto.src}
+                alt={currentPhoto.alt}
+              />
+            </span>
           </button>
           <div className="gallery-carousel__nav">
             <button type="button" onClick={() => stepSlide(-1)}>
               Previous
             </button>
             <span>
-              {slide + 1} / {total}
+              {frame.current + 1} / {total}
             </span>
             <button type="button" onClick={() => stepSlide(1)}>
               Next
