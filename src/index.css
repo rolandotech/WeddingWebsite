@@ -1202,6 +1202,7 @@ ol {
     width: 100%;
     height: min(68svh, 32rem);
     object-fit: cover;
+    animation: gallery-fade 0.45s ease;
   }
 
   .gallery-carousel__nav {
@@ -1219,6 +1220,21 @@ ol {
     text-transform: uppercase;
     font-family: var(--font-ui);
     font-size: 0.75rem;
+  }
+}
+
+@keyframes gallery-fade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-carousel__slide img {
+    animation: none;
   }
 }
 

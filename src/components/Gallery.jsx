@@ -17,6 +17,27 @@ export default function Gallery() {
   };
 
   useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 799px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer = 0;
+
+    const start = () => {
+      window.clearInterval(timer);
+      if (!mobile.matches || active !== null || reduced.matches) return;
+      timer = window.setInterval(() => {
+        setSlide((index) => (index + 1) % total);
+      }, 4000);
+    };
+
+    start();
+    mobile.addEventListener("change", start);
+    return () => {
+      window.clearInterval(timer);
+      mobile.removeEventListener("change", start);
+    };
+  }, [active, slide, total]);
+
+  useEffect(() => {
     if (active === null) return undefined;
 
     const onKey = (event) => {
@@ -76,7 +97,7 @@ export default function Gallery() {
             }}
             aria-label={`Open photograph: ${wedding.gallery[slide].alt}`}
           >
-            <img src={wedding.gallery[slide].src} alt={wedding.gallery[slide].alt} />
+            <img key={wedding.gallery[slide].src} src={wedding.gallery[slide].src} alt={wedding.gallery[slide].alt} />
           </button>
           <div className="gallery-carousel__nav">
             <button type="button" onClick={() => stepSlide(-1)}>
