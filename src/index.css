@@ -984,6 +984,16 @@ ol {
   object-fit: cover;
 }
 
+#picture-one img {
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+#picture-two img {
+  object-fit: cover;
+  object-position: center 35%;
+}
+
 .venue-section {
   text-align: center;
 }

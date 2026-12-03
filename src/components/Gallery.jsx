@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
 import { wedding } from "../data/wedding";
 
+const PAGE_SIZE = 15;
+
 export default function Gallery() {
   const [active, setActive] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const photos = wedding.gallery.slice(0, visibleCount);
+  const hasMore = visibleCount < wedding.gallery.length;
 
   useEffect(() => {
     if (active === null) return undefined;
@@ -32,7 +37,7 @@ export default function Gallery() {
           <h2 className="section-title">Pre-nup Photos</h2>
         </header>
         <div className="gallery-grid">
-          {wedding.gallery.map((photo, index) => (
+          {photos.map((photo, index) => (
             <button
               className="gallery-item"
               type="button"
@@ -44,6 +49,17 @@ export default function Gallery() {
             </button>
           ))}
         </div>
+        {hasMore ? (
+          <button
+            className="btn"
+            type="button"
+            onClick={() =>
+              setVisibleCount((count) => Math.min(count + PAGE_SIZE, wedding.gallery.length))
+            }
+          >
+            Load more
+          </button>
+        ) : null}
       </div>
       {active !== null ? (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer">
