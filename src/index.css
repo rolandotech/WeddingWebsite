@@ -364,6 +364,77 @@ ol {
   padding: 0 1rem;
 }
 
+@media (max-width: 759px) {
+  .hero {
+    display: grid;
+    min-height: 0;
+    background: #1c2830;
+  }
+
+  .hero__media,
+  .hero__content {
+    grid-area: 1 / 1;
+  }
+
+  .hero__media {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1024 / 682;
+  }
+
+  .hero__media img {
+    object-fit: cover;
+  }
+
+  .hero__content {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    height: auto;
+    align-self: center;
+    justify-content: center;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero__names {
+    margin-top: 0.15rem;
+    font-size: clamp(2.05rem, 10vw, 2.8rem);
+  }
+
+  .hero__lockup {
+    margin-top: 0.3rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hero__dayline {
+    gap: 0.55rem;
+    margin-top: 0.15rem;
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+  }
+
+  .hero__dayline strong {
+    font-size: 1.7rem;
+  }
+
+  .hero__year {
+    margin-top: 0.15rem;
+  }
+
+  .hero .countdown {
+    position: relative;
+    grid-area: 2 / 1;
+    bottom: auto;
+    padding: 0.85rem 0.5rem 1.15rem;
+  }
+}
+
 .countdown {
   text-align: center;
   padding: 2.5rem 1rem;
@@ -403,6 +474,25 @@ ol {
 
 .hero .count-cell span {
   color: var(--white);
+}
+
+@media (max-width: 759px) {
+  .hero .countdown__grid {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+  }
+
+  .hero .count-cell {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero .count-cell strong {
+    min-width: 0;
+    width: 100%;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
 }
 
 .section {
