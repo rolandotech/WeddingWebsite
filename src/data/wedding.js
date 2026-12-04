@@ -355,7 +355,7 @@ export const wedding = {
         pairs: [
           { role: "Candle", names: ["Arnel Celis", "Joy Wong"] },
           { role: "Veil", names: ["Melvin Aungon", "Catherine Aungon"] },
-          { role: "Cord", names: ["Denmark Dano", "Leizyl Dano"] },
+          { role: "Cord", names: ["Denmark Dano", "Liezyl Dano"] },
         ],
       },
       { title: "Best Man and Maid of Honor", wide: true, center: true, pairs: [["Arman Jacolbe", "Janica Parreño"]] },
@@ -372,7 +372,7 @@ export const wedding = {
           ["Mark Anjoe Daguno", "Ma. Erika Juban"],
           ["Abel Bayon", "Grace Ann Garcero"],
           ["John Louie Antoque", "Marryben Pescador"],
-          ["James Richardson Santiago", "Sheena Jane Besa"],
+          ["James Richard Santiago Ardiente", "Sheena Jane Besa"],
         ],
       },
       {
